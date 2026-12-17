@@ -1,6 +1,6 @@
 # ocr
 
-A single-page, browser-only tool that reads the front and back photos of an Italian identity card (carta d'identità) with OCR and fills an editable form with the extracted data. The UI is in Italian; the page title is "Estrattore dati da Carta d'Identità (per Preventiva)".
+A single-page, browser-only tool that reads the front and back photos of an Italian identity card (carta d'identità) with OCR and fills an editable form with the extracted data. The UI is in Italian; the page heading is "Estrattore dati da Carta d'Identità (per Preventiva)".
 
 Everything lives in one file, `index.html`: markup, CSS and JavaScript. There is no build step and no package manager.
 
@@ -50,7 +50,7 @@ The images are read with `FileReader` and recognised inside the browser. The pag
 
 - Regexes are tuned to a few layouts of the Italian paper and electronic (CIE) cards; other layouts or poor photos give empty or wrong fields. Always check the result.
 - The MRZ-based document number extraction is explicitly a heuristic (fixed character offset).
-- Name, place and similar fields only match uppercase letters (including accented ones), apostrophes and spaces.
+- Name, place and similar fields only capture letters (including accented ones), apostrophes and spaces, so digits, hyphens and other punctuation end the match.
 - Dates are kept as the text found on the card, not converted to another format.
 - Codice fiscale is not validated or cross-checked against the other fields.
 - Both sides are required; there is no single-sided mode.
